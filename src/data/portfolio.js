@@ -131,6 +131,7 @@ export const projects = [
   {
     name: "First4X",
     kind: "work",
+    live: "https://first4x.com",
     tagline: "Multi-tenant Forex CRM",
     description:
       "A multi-tenant CRM for Forex brokers with separate Broker Admin and Client portals, KYC, tenant management and secure, role-based access.",
@@ -141,6 +142,7 @@ export const projects = [
   {
     name: "Trendzity",
     kind: "work",
+    live: "https://trendzity.com",
     tagline: "AI influencer marketing platform",
     description:
       "An AI-powered platform that connects brands and influencers, with OAuth sign-in, campaign management, KYC and a production AWS setup.",
@@ -151,6 +153,7 @@ export const projects = [
   {
     name: "Prompt2Learn",
     kind: "personal",
+    live: "https://prompt2learn.vercel.app",
     tagline: "AI-powered personalized learning",
     description:
       "Creates personalized learning roadmaps, study plans and concept explanations with Gemini AI, plus an AI Mentor that answers your doubts in a conversation.",
@@ -171,6 +174,7 @@ export const projects = [
   {
     name: "BookMyMovie",
     kind: "personal",
+    live: "https://getbookmymovie.vercel.app",
     tagline: "Movie ticket booking",
     description:
       "A movie ticket booking app with validated sign-up and login, movie listings, interactive seat selection and booking confirmation.",
@@ -181,6 +185,8 @@ export const projects = [
   {
     name: "SystemDesign",
     kind: "personal",
+    live: "https://getsystemdesign.vercel.app",
+    github: "https://github.com/Sankeerth6655/system-design",
     tagline: "AI app-architecture planner",
     description:
       "Describe an app and its tech stack, and it generates everything needed to build it from scratch: system architecture, API design, data models and a step-by-step implementation plan, saved to your dashboard.",

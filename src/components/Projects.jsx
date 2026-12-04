@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaGithub, FaCheck, FaArrowRight } from "react-icons/fa";
+import { FaGithub, FaCheck, FaArrowRight, FaGlobeAmericas } from "react-icons/fa";
 import { projects, profile } from "../data/portfolio";
 import { Section, SectionHeading, Tilt } from "./ui/Motion";
 
@@ -11,22 +11,54 @@ const filters = [
   { id: "personal", label: "Personal" },
 ];
 
+const domain = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+const press =
+  "shadow-nb-sm transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
+
+/**
+ * Live-site button in the neo-brutal style: globe + domain + arrow box.
+ * Hover: a lavender fill wipes in from the left, the globe spins, the arrow swings from ↗ to → and nudges forward.
+ */
+const LiveLink = ({ href, name }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    aria-label={`Open ${name} live at ${domain(href)}`}
+    className={`group/live fill-ember relative flex min-w-0 grow-[9] basis-[17.5rem] items-stretch overflow-hidden rounded-[10px] border-[2.5px] border-line ${press}`}
+  >
+    {/* colour wipe */}
+    <span className="absolute inset-0 origin-left scale-x-0 bg-lav transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-hover/live:scale-x-100" aria-hidden />
+
+    <span className="relative flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5">
+      <FaGlobeAmericas size={14} className="shrink-0 transition-transform duration-700 ease-out group-hover/live:rotate-[360deg]" />
+      <span className="text-[13.5px] font-bold leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">{domain(href)}</span>
+    </span>
+    <span className="relative grid w-10 shrink-0 place-items-center border-l-[2.5px] border-line">
+      <FaArrowRight size={13} className="-rotate-45 transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-hover/live:translate-x-0.5 group-hover/live:rotate-0" />
+    </span>
+  </a>
+);
+
+const CodeLink = ({ href, name, wide }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    aria-label={`${name} source code on GitHub`}
+    className={`group/src flex grow basis-[5.5rem] items-center justify-center gap-2 rounded-[10px] border-[2.5px] border-line bg-ink px-3.5 py-2 text-sm font-bold text-[var(--bg)] ${wide ? "basis-full" : ""} ${press}`}
+  >
+    <FaGithub size={16} className="transition-transform duration-500 group-hover/src:rotate-[360deg]" />
+    {wide ? "View source code" : "Code"}
+  </a>
+);
+
 const ProjectCard = ({ p, index }) => (
   <Tilt className="h-full" max={5}>
     <article className="nb-box nb-lift group flex h-full flex-col overflow-hidden">
-      <div className={`${headColors[index % 3]} flex min-h-[46px] items-center justify-between gap-3 border-b-[2.5px] border-line px-5 py-2`}>
+      <div className={`${headColors[index % 3]} flex min-h-[42px] items-center border-b-[2.5px] border-line px-5 py-2`}>
         <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em]">{p.tagline}</span>
-        {p.github && (
-          <a
-            href={p.github}
-            target="_blank"
-            rel="noreferrer"
-            className="flex shrink-0 items-center gap-1.5 rounded-md border-2 border-[#121212] bg-[#121212] px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-[#FFFBF7] transition-transform hover:-translate-y-0.5"
-            aria-label={`${p.name} source on GitHub`}
-          >
-            <FaGithub size={12} /> SOURCE <FaArrowRight size={9} className="-rotate-45 transition-transform group-hover:rotate-0" />
-          </a>
-        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
@@ -47,6 +79,13 @@ const ProjectCard = ({ p, index }) => (
         <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
           {p.tags.map((t) => <span key={t} className="nb-tag">{t}</span>)}
         </div>
+
+        {(p.live || p.github) && (
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            {p.live && <LiveLink href={p.live} name={p.name} />}
+            {p.github && <CodeLink href={p.github} name={p.name} wide={!p.live} />}
+          </div>
+        )}
       </div>
     </article>
   </Tilt>
@@ -78,7 +117,7 @@ const Projects = () => {
         </div>
       </SectionHeading>
 
-      <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {list.map((p) => {
             const index = projects.indexOf(p);
