@@ -1,74 +1,105 @@
-import React from 'react';
-// Import images here if available, or use placeholders
-// import project1 from '../assets/project1.png';
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { FaGithub, FaCheck, FaArrowRight } from "react-icons/fa";
+import { projects, profile } from "../data/portfolio";
+import { Section, SectionHeading, Tilt } from "./ui/Motion";
+
+const headColors = ["fill-ember", "fill-lav", "fill-apricot"];
+const filters = [
+  { id: "all", label: "All" },
+  { id: "work", label: "Work" },
+  { id: "personal", label: "Personal" },
+];
+
+const ProjectCard = ({ p, index }) => (
+  <Tilt className="h-full" max={5}>
+    <article className="nb-box nb-lift group flex h-full flex-col overflow-hidden">
+      <div className={`${headColors[index % 3]} flex min-h-[46px] items-center justify-between gap-3 border-b-[2.5px] border-line px-5 py-2`}>
+        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em]">{p.tagline}</span>
+        {p.github && (
+          <a
+            href={p.github}
+            target="_blank"
+            rel="noreferrer"
+            className="flex shrink-0 items-center gap-1.5 rounded-md border-2 border-[#121212] bg-[#121212] px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-[#FFFBF7] transition-transform hover:-translate-y-0.5"
+            aria-label={`${p.name} source on GitHub`}
+          >
+            <FaGithub size={12} /> SOURCE <FaArrowRight size={9} className="-rotate-45 transition-transform group-hover:rotate-0" />
+          </a>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-[1.5rem] font-extrabold leading-none tracking-[-0.04em] transition-colors group-hover:text-ember">{p.name}</h3>
+        <p className="mt-2.5 text-[0.97rem] leading-relaxed text-muted">{p.description}</p>
+
+        {p.kind === "work" && (
+          <ul className="mt-4 grid gap-x-4 gap-y-1.5 sm:grid-cols-2">
+            {p.features.map((f) => (
+              <li key={f} className="flex items-start gap-2 text-sm font-semibold">
+                <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded border-2 border-line bg-ember text-[#121212]"><FaCheck size={8} /></span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+          {p.tags.map((t) => <span key={t} className="nb-tag">{t}</span>)}
+        </div>
+      </div>
+    </article>
+  </Tilt>
+);
 
 const Projects = () => {
-    const projects = [
-        {
-            id: 1,
-            name: 'prompt2learn',
-            description: 'AI-powered learning platform that creates personalized roadmaps, generates learning content, and provides an AI mentor for guided learning and doubt resolution.',
-            github: 'https://github.com/Sankeerth6655/prompt2learn'
-        },
-        {
-            id: 2,
-            name: 'QuickChat',
-            description: 'A full-stack real-time chat application built with the MERN stack and Socket.IO, enabling instant messaging, live user interactions, secure authentication, and a responsive user experience across devices.',
-            github: 'https://github.com/Sankeerth6655/QuickChat-AI'
-        },
-        {
-            id: 3,
-            name: 'BookMyShow',
-            description: 'A movie ticket booking web application using React.js, implementing secure login and registration with form validation, and enabling features such as movie listings, seat selection, and booking confirmation.',
-            github: 'https://github.com/Sankeerth6655/movie-booking-system'
-        },
-        // {
-        //     id: 4,
-        //     name: 'Task Management App',
-        //     description: 'A productivity tool for managing daily tasks, enabling users to add, edit, and delete items with local storage persistence.',
-        //     github: 'https://github.com'
-        // },
-    ];
+  const [filter, setFilter] = useState("all");
+  const list = projects.filter((p) => filter === "all" || p.kind === filter);
 
-    return (
-        <div name="projects" className="bg-transparent w-full text-white min-h-screen py-10 sm:py-16">
-            <div className="max-w-screen-xl p-4 mx-auto flex flex-col justify-center w-full h-full">
-                <div className="pb-10 text-center">
-                    <p className="text-4xl sm:text-5xl font-bold inline-block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 pb-2">
-                        Projects
-                    </p>
-                    <p className="py-6 text-xl text-gray-400 max-w-2xl mx-auto font-light">
-                        Check out some of my work, where I turn ideas into functional and user-friendly web applications.
-                    </p>
-                </div>
-
-                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10 px-6 sm:px-0">
-                    {projects.map(({ id, name, description, github }) => (
-                        <div key={id} className="shadow-lg shadow-gray-700/40 rounded-xl duration-300 hover:scale-105 border border-gray-700/50 glass-effect p-8 flex flex-col justify-between group h-full">
-
-                            <div className="flex flex-col">
-                                <h3 className="mb-4 text-2xl font-bold text-gray-100 group-hover:text-cyan-400 duration-300">{name}</h3>
-                                <p className="text-gray-400 mb-8 leading-relaxed">
-                                    {description}
-                                </p>
-                            </div>
-
-                            <a
-                                href={github}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="w-full text-center px-6 py-3 duration-300 transform bg-gradient-to-r from-blue-600 to-cyan-500 rounded-lg font-bold text-white hover:from-blue-500 hover:to-cyan-400 shadow-lg shadow-blue-500/40 hover:shadow-cyan-400/60 block"
-                            >
-                                Know More
-                            </a>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
+  return (
+    <Section id="projects">
+      <SectionHeading title="Things I’ve" highlight="built.">
+        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex rounded-[10px] border-[2.5px] border-line bg-surface p-1 shadow-nb-sm">
+          {filters.map((f) => (
+            <button
+              key={f.id}
+              onClick={() => setFilter(f.id)}
+              className={`relative rounded-md px-4 py-2 font-mono text-xs font-bold tracking-[0.08em] transition-colors ${filter === f.id ? "text-[var(--bg)]" : "text-ink"}`}
+            >
+              {filter === f.id && <motion.span layoutId="proj-filter" className="absolute inset-0 rounded-md bg-ink" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+              <span className="relative z-10">{f.label.toUpperCase()} · {projects.filter((p) => f.id === "all" || p.kind === f.id).length}</span>
+            </button>
+          ))}
         </div>
-    );
+        <a href={profile.github} target="_blank" rel="noreferrer" className="nb-chip group h-[46px]">
+          <FaGithub size={15} /> MORE ON GITHUB <FaArrowRight size={11} className="transition-transform group-hover:translate-x-1" />
+        </a>
+        </div>
+      </SectionHeading>
+
+      <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {list.map((p) => {
+            const index = projects.indexOf(p);
+            return (
+              <motion.div
+                key={p.name}
+                layout
+                initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
+                exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+                transition={{ duration: 0.55, delay: (index % 3) * 0.08, ease: [0.2, 0.8, 0.2, 1] }}
+              >
+                <ProjectCard p={p} index={index} />
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
+    </Section>
+  );
 };
 
 export default Projects;
-

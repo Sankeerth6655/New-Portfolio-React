@@ -1,12 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>new-portflio</title>
-    <script type="module" crossorigin src="/assets/index-VbkJHnpQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cer6DP1f.css">
+    <meta name="description" content="Sankeerth Gandla, Full Stack Developer building scalable SaaS products with React, Next.js, NestJS, TypeScript, PostgreSQL and AWS." />
+    <meta name="theme-color" content="#150F0D" />
+    <title>Sankeerth Gandla · Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a flash
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-yPkjetPC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D6Ne-kWs.css">
   </head>
   <body>
     <div id="root"></div>
